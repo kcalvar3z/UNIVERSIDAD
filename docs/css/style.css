@@ -1,0 +1,274 @@
+/* ============================================================
+   VARIABLES: todos los colores y fuentes en un solo sitio.
+   Para cambiar el color de la web, cambia el valor aquí.
+   ============================================================ */
+:root {
+  --bg: #262523;            /* fondo de la página, negro cálido */
+  --text: #F2F0EB;          /* texto principal, blanco roto */
+  --text-muted: #8A8883;    /* texto secundario (etiquetas, pie) */
+  --green: #A6D93C;         /* acento 1: etiqueta [01], botón CV, hover */
+  --pink: #E84A94;          /* acento 2: etiqueta [02] */
+  --yellow: #E8B23C;        /* acento 3: etiqueta [03] */
+  --hairline: rgba(255, 255, 255, 0.12); /* líneas finas separadoras */
+
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Lora", serif;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Contenedor central: limita el ancho y deja margen a los lados */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* ============================================================
+   TEXTOS REUTILIZABLES
+   ============================================================ */
+
+/* Etiqueta pequeña en mayúsculas, letras separadas */
+.eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.eyebrow--pink {
+  color: var(--pink);
+}
+
+/* Etiqueta tipo "pastilla" de color con el número de sección */
+.badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bg);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.badge--green  { background-color: var(--green); }
+.badge--pink   { background-color: var(--pink); }
+.badge--yellow { background-color: var(--yellow); }
+
+/* Título grande de cada sección */
+.section__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;   /* móvil: una columna */
+  gap: 40px;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.hero__name {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.hero__photo {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;     /* recorte cuadrado */
+  object-fit: cover;       /* rellena el cuadrado sin deformar */
+  object-position: center;
+  filter: grayscale(100%); /* blanco y negro, como en la referencia */
+  border-radius: 0;
+}
+
+/* En pantallas anchas: texto a la izquierda, foto a la derecha */
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 64px;
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+
+  .hero__photo {
+    /* la foto pasa a la segunda columna */
+    order: 2;
+  }
+}
+
+/* En móvil la foto va arriba del texto */
+@media (max-width: 767px) {
+  .hero__photo {
+    order: -1;
+  }
+}
+
+/* ============================================================
+   SECCIONES
+   ============================================================ */
+.section {
+  border-top: 1px solid var(--hairline);
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.section__body {
+  max-width: 640px;
+  margin-bottom: 56px;
+}
+
+.section__body p + p {
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+/* ============================================================
+   CIFRAS (grid de 2 columnas en móvil, 4 en escritorio)
+   ============================================================ */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--hairline);
+}
+
+.stat {
+  padding: 24px;
+  border: 1px solid var(--hairline);
+}
+
+.stat__number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat__label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ============================================================
+   BOTONES / ENLACES
+   ============================================================ */
+.links {
+  display: flex;
+  flex-wrap: wrap; /* en móvil los botones bajan de línea */
+  gap: 12px;
+}
+
+.button {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  padding: 12px 24px;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: var(--green);
+  border-color: var(--green);
+  color: var(--bg);
+}
+
+/* Botón destacado (el del CV): relleno de color desde el principio */
+.button--primary {
+  background-color: var(--green);
+  border-color: var(--green);
+  color: var(--bg);
+}
+
+.button--primary:hover,
+.button--primary:focus-visible {
+  background-color: var(--text);
+  border-color: var(--text);
+}
+
+/* ============================================================
+   PIE DE PÁGINA
+   ============================================================ */
+.footer {
+  border-top: 1px solid var(--hairline);
+  padding-top: 32px;
+  padding-bottom: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}

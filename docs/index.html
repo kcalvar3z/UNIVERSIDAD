@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Hace que la página se adapte al ancho de la pantalla (móvil, tablet, PC) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enrique Álvarez Cosmea</title>
+  <meta name="description" content="Web personal de Enrique Álvarez Cosmea, estudiante de Derecho y ADE en la Universidade da Coruña.">
+
+  <!-- Fuentes de Google: Poppins para los títulos y Lora para el texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <!-- Nuestra hoja de estilos -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HERO: lo primero que se ve al entrar. Etiqueta pequeña, titular
+       grande y la foto a la derecha (en móvil la foto pasa arriba).
+       ============================================================ -->
+  <header class="hero container">
+    <div class="hero__text">
+      <p class="eyebrow eyebrow--pink">Estudiante · Derecho y ADE</p>
+      <h1 class="hero__title">
+        Derecho, empresa y datos: formándome para asesorar con criterio.
+      </h1>
+      <p class="hero__name">Enrique Álvarez Cosmea</p>
+    </div>
+    <img class="hero__photo" src="assets/yo.jpg" alt="Foto de Enrique Álvarez Cosmea">
+  </header>
+
+  <!-- ============================================================
+       SOBRE MÍ
+       ============================================================ -->
+  <section id="sobre-mi" class="section container">
+    <span class="badge badge--green">[01] — Sobre mí</span>
+    <h2 class="section__title">Quién soy</h2>
+
+    <div class="section__body">
+      <p>
+        Estoy en el último año del Doble Grado en Derecho y Administración y
+        Dirección de Empresas en la Universidade da Coruña. Me interesa el
+        ámbito fiscal y el asesoramiento tributario, y me gusta apoyarme en
+        los datos para tomar decisiones: manejo Excel a nivel avanzado y he
+        co-desarrollado un modelo en Python para extraer y analizar datos
+        financieros de forma automática.
+      </p>
+      <p>
+        Hablo inglés (C1) y francés (B1), y pasé un cuatrimestre en Lituania
+        estudiando economía y negocios internacionales. Fuera de clase:
+        baloncesto, atletismo y lectura.
+      </p>
+    </div>
+
+    <!-- Cifras rápidas, al estilo de la web de referencia -->
+    <p class="eyebrow">En cifras</p>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__number">6.º</span>
+        <span class="stat__label">año del Doble Grado en Derecho y ADE</span>
+      </div>
+      <div class="stat">
+        <span class="stat__number">C1</span>
+        <span class="stat__label">inglés (Cambridge Advanced)</span>
+      </div>
+      <div class="stat">
+        <span class="stat__number">B1</span>
+        <span class="stat__label">francés (DELF), preparando el B2</span>
+      </div>
+      <div class="stat">
+        <span class="stat__number">2 años</span>
+        <span class="stat__label">como profesor particular de Bachillerato</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ENLACES: LinkedIn y correo. Para añadir otra red social, copia
+       uno de los <a> y cambia el texto y el href.
+       ============================================================ -->
+  <section id="contacto" class="section container">
+    <span class="badge badge--pink">[02] — Contacto</span>
+    <h2 class="section__title">Dónde encontrarme</h2>
+
+    <div class="links">
+      <a class="button" href="https://www.linkedin.com/in/enrique-álvarez-cosmea-" target="_blank" rel="noopener">
+        LinkedIn ↗
+      </a>
+      <a class="button" href="mailto:e.alvarezck@gmail.com">
+        e.alvarezck@gmail.com
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CV: botón para descargar el PDF que está en /assets/
+       ============================================================ -->
+  <section id="cv" class="section container">
+    <span class="badge badge--yellow">[03] — Currículum</span>
+    <h2 class="section__title">Mi CV</h2>
+
+    <div class="links">
+      <!-- El atributo "download" hace que el navegador descargue el archivo en vez de abrirlo -->
+      <a class="button button--primary" href="assets/CV_Enrique_Alvarez_Cosmea.pdf" download>
+        Descargar CV (PDF) ↓
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PIE DE PÁGINA
+       ============================================================ -->
+  <footer class="footer container">
+    <p>Enrique Álvarez Cosmea · A Coruña</p>
+    <p>© 2026</p>
+  </footer>
+
+</body>
+</html>

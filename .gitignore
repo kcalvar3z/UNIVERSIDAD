@@ -1,0 +1,11 @@
+# Entornos virtuales de Python (markitdown, etc.)
+.venv/
+.venv-1/
+
+# Archivos convertidos con markitdown y otros temporales
+*.md.tmp
+__pycache__/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
