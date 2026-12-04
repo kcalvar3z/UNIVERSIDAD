@@ -1,0 +1,243 @@
+/* ==============================================================
+   OruXo — galería de las fichas y visor a pantalla completa
+   (va junto a js/galeria.js)
+   1) Foto grande con botón «Ampliar» y fila de miniaturas.
+   2) Botones de color (Vino, Arena, Piedra).
+   3) Visor a pantalla completa con zoom.
+   ============================================================== */
+
+
+/* Lo que lleva el atributo «hidden» no se ve nunca, aunque otra
+   regla le dé un «display». Así se ocultan solas las fotos que
+   aún no existen. */
+[hidden] { display: none !important; }
+
+
+/* ---------- 1. Galería en la ficha ---------- */
+/* La ficha nunca se ensancha por culpa de las miniaturas: si hay
+   muchas, la fila se desliza dentro de la ficha (sin esto, con
+   7 miniaturas la ficha medía 540 px y no cabía en el móvil). */
+.producto { min-width: 0; }
+.galeria { background: var(--crema); }
+.galeria__principal { position: relative; }
+
+.galeria__foto {
+  cursor: zoom-in;
+  transition: opacity 0.35s ease;
+}
+/* Mientras se carga la foto nueva, la actual se atenúa un poco */
+.galeria__foto.galeria__foto--cambiando { opacity: 0.35; }
+
+/* Botón «Ampliar», abajo a la derecha de la foto grande */
+.galeria__ampliar {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;                 /* por encima de la foto y sus efectos */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(245, 239, 230, 0.92);
+  color: var(--uva);
+  font-family: var(--fuente-texto);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.galeria__ampliar:hover { background: var(--crema); color: var(--vino); }
+.galeria__ampliar svg,
+.visor svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+/* Fila de miniaturas: se desliza con el dedo en el móvil */
+.galeria__miniaturas {
+  list-style: none;
+  margin: 0;
+  padding: 12px 22px 0;       /* mismo margen que el texto de la ficha */
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;           /* si no caben, se deslizan; la página no */
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 22px; /* al encajar, respeta el margen */
+  scrollbar-width: none;      /* sin barra de desplazamiento visible */
+}
+.galeria__miniaturas::-webkit-scrollbar { display: none; }
+.galeria__miniaturas li {
+  flex: 0 0 64px;
+  scroll-snap-align: start;
+}
+.galeria__mini {
+  display: block;
+  width: 100%;
+  padding: 2px;
+  border: 1.5px solid transparent;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.galeria__mini img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.galeria__mini:hover { opacity: 1; }
+/* Miniatura activa: borde en vino */
+.galeria__mini[aria-current="true"] { border-color: var(--vino); opacity: 1; }
+
+
+/* ---------- 2. Botones de color ---------- */
+.color {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;           /* fácil de tocar con el dedo */
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.2s;
+}
+.color:hover { text-decoration-color: var(--piedra); }
+/* Color elegido: subrayado en vino */
+.color[aria-pressed="true"] { text-decoration-color: var(--vino); }
+
+/* Aviso «Pronto, fotos en …» cuando un color aún no tiene fotos */
+.colores__aviso {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--tinta);
+  min-height: 0;
+}
+.colores__aviso:empty { display: none; }
+
+
+/* ---------- 3. Visor a pantalla completa ---------- */
+
+/* Mientras el visor está abierto, la página de fondo no se mueve
+   (galeria.js fija la página en su sitio) */
+html.visor-abierto,
+html.visor-abierto body { overflow: hidden; }
+html.visor-abierto body { position: fixed; left: 0; right: 0; }
+
+.visor {
+  position: fixed;
+  inset: 0;
+  z-index: 100;               /* por encima de la cabecera */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--crema);
+  color: var(--uva);
+  overscroll-behavior: contain;
+}
+
+.visor__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 10px var(--margen-lateral);
+}
+.visor__contador {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  color: var(--tinta);
+}
+.visor__cerrar,
+.visor__flecha {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--uva);
+  cursor: pointer;
+}
+.visor__cerrar svg { width: 22px; height: 22px; }
+.visor__cerrar:hover,
+.visor__flecha:hover { background: var(--arena); color: var(--vino); }
+
+/* Zona de la foto: lo que se salga al hacer zoom queda recortado */
+.visor__escenario {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  touch-action: none;         /* el dedo controla la foto, no la página */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.visor__imagen {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  cursor: zoom-in;
+  transform-origin: 50% 50%;
+  transition: transform 0.35s cubic-bezier(0.22, 0.7, 0.18, 1), opacity 0.25s ease;
+  -webkit-user-drag: none;
+}
+/* Con zoom: la foto se acerca 2,4 veces */
+.visor__imagen.visor__imagen--zoom {
+  transform: scale(2.4);
+  cursor: zoom-out;
+}
+/* Al arrastrar con zoom, la foto sigue al dedo sin retraso */
+.visor__imagen.visor__imagen--arrastrando { transition: none; }
+.visor__imagen.visor__imagen--cambiando { opacity: 0; }
+
+/* Flechas: solo en ordenador (en el móvil se desliza el dedo) */
+.visor__flecha {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: none;
+}
+.visor__flecha svg { width: 26px; height: 26px; }
+.visor__flecha--anterior { left: 16px; }
+.visor__flecha--siguiente { right: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .visor__flecha { display: inline-flex; }
+}
+
+.visor__pie {
+  margin: 0;
+  padding: 14px var(--margen-lateral) 22px;
+  text-align: center;
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+}
+
+
+/* ---------- Ordenador ---------- */
+@media (min-width: 800px) {
+  .galeria__miniaturas { padding: 14px 36px 0; scroll-padding-inline: 36px; }
+  .galeria__miniaturas li { flex-basis: 72px; }
+  .visor__escenario { margin: 0 88px; }            /* hueco para las flechas */
+}
+
+
+/* ---------- «Reducir movimiento»: sin animaciones ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .galeria__foto,
+  .galeria__mini,
+  .visor__imagen { transition: none; }
+}

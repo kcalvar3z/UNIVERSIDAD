@@ -28,6 +28,10 @@
 
   <!-- Nuestra hoja de estilos -->
   <link rel="stylesheet" href="css/style.css">
+  <!-- Galería de las fichas y visor a pantalla completa -->
+  <link rel="stylesheet" href="css/galeria.css">
+  <!-- Animaciones al hacer scroll (solo si funciona el JavaScript) -->
+  <link rel="stylesheet" href="css/efectos.css">
 </head>
 
 <body>
@@ -57,6 +61,9 @@
          ============================================================ -->
     <section id="inicio" class="portada contenedor">
       <div class="portada__texto">
+        <!-- Fondo de orujo: solo se ve en ordenador (en el móvil está
+             oculto y, al ser «lazy», ni siquiera se descarga) -->
+        <img class="portada__fondo" src="img/orujo-fondo.jpg" alt="" width="1254" height="1254" loading="lazy">
         <p class="etiqueta">Bolsos · Allariz, Galicia</p>
         <!-- LEMA: es el mismo que el de las diapositivas del pitch -->
         <h1 class="portada__lema">Nace del orujo. <em>Se diseña en Allariz.</em></h1>
@@ -76,7 +83,7 @@
 
     <!-- ============================================================
          2) COLECCIÓN: los dos bolsos, cada uno con su ficha.
-         El botón «Reservar» lleva a la lista con el modelo ya elegido.
+         El botón «Reservar» lleva al formulario con el modelo ya elegido.
          ============================================================ -->
     <section id="coleccion" class="seccion seccion--arena">
       <div class="contenedor">
@@ -93,11 +100,33 @@
 
           <!-- PRODUCTO 1: Arnoia, bolso mediano -->
           <article class="producto">
-            <img class="producto__imagen" src="img/arnoia.jpg" alt="Bolso Arnoia en color vino sobre un bloque de travertino" width="1080" height="1350" loading="lazy">
+            <!-- GALERÍA: foto grande + fila de miniaturas.
+                 Para añadir una foto: guárdala en img/ (4:5) con el nombre
+                 de su línea y aparecerá sola. Si no existe, se oculta. -->
+            <div class="galeria" data-modelo="Arnoia">
+              <div class="galeria__principal">
+                <img class="producto__imagen galeria__foto" src="img/arnoia.jpg" alt="Bolso Arnoia en color vino sobre un bloque de travertino" width="1080" height="1350" loading="lazy">
+                <button type="button" class="galeria__ampliar" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                  Ampliar
+                </button>
+              </div>
+              <!-- Miniaturas: foto (archivo), color, pie del visor y texto alternativo -->
+              <ul class="galeria__miniaturas" aria-label="Fotos de Arnoia" hidden>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/arnoia.jpg" data-color="Vino" data-pie="Frente, en vino" aria-current="true"><img src="img/mini/arnoia.jpg" alt="Bolso Arnoia en color vino sobre un bloque de travertino" width="240" height="300" loading="lazy"></button></li>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/arnoia-vino-uso.jpg" data-color="Vino" data-pie="Al hombro, en vino"><img src="img/mini/arnoia-vino-uso.jpg" alt="Una mujer con jersey crema lleva al hombro el bolso Arnoia en color vino junto a un muro de piedra" width="240" height="300" loading="lazy"></button></li>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/arnoia-vino-lateral.jpg" data-color="Vino" data-pie="Lateral: 14 cm de fondo"><img src="img/mini/arnoia-vino-lateral.jpg" alt="Bolso Arnoia en color vino visto de perfil sobre un bloque de travertino, con una línea que marca sus 14 cm de fondo" width="240" height="300" loading="lazy"></button></li>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/arnoia-vino-interior.jpg" data-color="Vino" data-pie="Interior: forro de algodón y bolsillo con cremallera"><img src="img/mini/arnoia-vino-interior.jpg" alt="Bolso Arnoia en color vino abierto desde arriba: forro claro de algodón, bolsillo interior con cremallera y cierre magnético" width="240" height="300" loading="lazy"></button></li>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/arnoia-vino-detalle.jpg" data-color="Vino" data-pie="Detalle de los remaches de latón"><img src="img/mini/arnoia-vino-detalle.jpg" alt="Primer plano del arranque del asa del Arnoia en color vino, con dos remaches de latón cepillado y doble costura" width="240" height="300" loading="lazy"></button></li>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/arnoia-arena-frente.jpg" data-color="Arena" data-pie="Frente, en arena"><img src="img/mini/arnoia-arena-frente.jpg" alt="Bolso Arnoia en color arena sobre un bloque de travertino, ante una pared encalada" width="240" height="300" loading="lazy"></button></li>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/arnoia-arena-uso.jpg" data-color="Arena" data-pie="Al hombro, en arena"><img src="img/mini/arnoia-arena-uso.jpg" alt="Una mujer con jersey crema lleva al hombro el bolso Arnoia en color arena junto a un muro de piedra" width="240" height="300" loading="lazy"></button></li>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/arnoia-piedra-frente.jpg" data-color="Piedra" data-pie="Frente, en piedra"><img src="img/mini/arnoia-piedra-frente.jpg" alt="Bolso Arnoia en color piedra sobre un bloque de travertino, ante una pared encalada" width="240" height="300" loading="lazy"></button></li>
+              </ul>
+            </div>
             <div class="producto__cuerpo">
               <div class="producto__titulo">
                 <h3>Arnoia</h3>
-                <p class="producto__precio">380 €</p>
+                <p class="producto__precio">380&nbsp;€</p>
               </div>
               <p class="producto__tipo">Bolso mediano · IVA incluido</p>
               <p>El bolso de todos los días. Blando, amplio y ligero, con doble asa para llevarlo al hombro.</p>
@@ -106,32 +135,55 @@
                 <div><dt>Tipo</dt><dd>Bolso de hombro blando, tipo tote</dd></div>
                 <div><dt>Medidas aprox.</dt><dd>38 × 30 × 14 cm (ancho × alto × fondo)</dd></div>
                 <div><dt>Material</dt><dd>Biomaterial elaborado a partir de orujo de uva (Vegea, Italia)</dd></div>
-                <div><dt>Asa</dt><dd>Doble asa redonda de hombro, del mismo material; caída de unos 24 cm</dd></div>
+                <div><dt>Asa</dt><dd>Doble asa redonda de hombro, del mismo material y con refuerzo interior; caída de unos 24 cm</dd></div>
                 <div><dt>Cierre</dt><dd>Magnético</dd></div>
                 <div><dt>Interior</dt><dd>Forro de algodón y bolsillo con cremallera</dd></div>
                 <div><dt>Herrajes</dt><dd>Remaches de latón cepillado</dd></div>
+                <div><dt>Diseño y confección</dt><dd>Diseñado en Allariz y cosido en Padrón</dd></div>
                 <div>
                   <dt>Colores</dt>
                   <dd>
+                    <!-- Botones de color: al tocar uno, se ve la primera foto de ese color -->
                     <ul class="colores">
-                      <li><span class="muestra muestra--vino"></span>Vino</li>
-                      <li><span class="muestra muestra--arena"></span>Arena</li>
-                      <li><span class="muestra muestra--piedra"></span>Piedra</li>
+                      <li><button type="button" class="color" data-color="Vino" aria-pressed="true"><span class="muestra muestra--vino"></span>Vino</button></li>
+                      <li><button type="button" class="color" data-color="Arena" aria-pressed="false"><span class="muestra muestra--arena"></span>Arena</button></li>
+                      <li><button type="button" class="color" data-color="Piedra" aria-pressed="false"><span class="muestra muestra--piedra"></span>Piedra</button></li>
                     </ul>
+                    <p class="colores__aviso" aria-live="polite"></p>
                   </dd>
                 </div>
               </dl>
-              <a href="#preventa" class="boton boton--ancho" data-modelo="Arnoia · 380 €">Reservar</a>
+              <a href="#formulario" class="boton boton--ancho" data-modelo="Arnoia · 380 €">Reservar</a>
             </div>
           </article>
 
           <!-- PRODUCTO 2: Ulla, bolso de ocasión -->
           <article class="producto">
-            <img class="producto__imagen" src="img/ulla.jpg" alt="Bolso Ulla en color vino con bandolera, sobre lino y piedra" width="1080" height="1350" loading="lazy">
+            <!-- GALERÍA: foto grande + fila de miniaturas.
+                 Para añadir una foto: guárdala en img/ (4:5) con el nombre
+                 de su línea y aparecerá sola. Si no existe, se oculta. -->
+            <div class="galeria" data-modelo="Ulla">
+              <div class="galeria__principal">
+                <img class="producto__imagen galeria__foto" src="img/ulla.jpg" alt="Bolso Ulla en color vino con bandolera, sobre lino y piedra" width="1080" height="1350" loading="lazy">
+                <button type="button" class="galeria__ampliar" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                  Ampliar
+                </button>
+              </div>
+              <!-- Miniaturas: foto (archivo), color, pie del visor y texto alternativo -->
+              <ul class="galeria__miniaturas" aria-label="Fotos de Ulla" hidden>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/ulla.jpg" data-color="Vino" data-pie="Vino, de frente" aria-current="true"><img src="img/mini/ulla.jpg" alt="Bolso Ulla en color vino con bandolera, sobre lino y piedra" width="240" height="300" loading="lazy"></button></li>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/ulla-vino-lateral.jpg" data-color="Vino" data-pie="Perfil: 9 cm de fondo y bandolera desmontable"><img src="img/mini/ulla-vino-lateral.jpg" alt="Bolso Ulla en color vino visto de tres cuartos sobre lino y piedra, con la bandolera enganchada al lateral con un mosquetón de latón" width="240" height="300" loading="lazy"></button></li>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/ulla-vino-abierto.jpg" data-color="Vino" data-pie="Interior: forro de algodón y bolsillo plano"><img src="img/mini/ulla-vino-abierto.jpg" alt="Bolso Ulla en color vino con la solapa abierta: forro de algodón y bolsillo plano" width="240" height="300" loading="lazy"></button></li>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/ulla-vino-cierre.jpg" data-color="Vino" data-pie="Detalle: cierre de latón cepillado"><img src="img/mini/ulla-vino-cierre.jpg" alt="Primer plano del material color vino del Ulla, con su costura y el cierre de latón cepillado" width="240" height="300" loading="lazy"></button></li>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/ulla-arena-frente.jpg" data-color="Arena" data-pie="Arena, de frente"><img src="img/mini/ulla-arena-frente.jpg" alt="Bolso Ulla en color arena visto de frente sobre un paño de lino y un muro de piedra, con la bandolera suelta" width="240" height="300" loading="lazy"></button></li>
+                <li hidden><button type="button" class="galeria__mini" data-foto="img/ulla-arena-uso.jpg" data-color="Arena" data-pie="Arena, al hombro"><img src="img/mini/ulla-arena-uso.jpg" alt="Una persona lleva al hombro el bolso Ulla en color arena" width="240" height="300" loading="lazy"></button></li>
+              </ul>
+            </div>
             <div class="producto__cuerpo">
               <div class="producto__titulo">
                 <h3>Ulla</h3>
-                <p class="producto__precio">495 €</p>
+                <p class="producto__precio">495&nbsp;€</p>
               </div>
               <p class="producto__tipo">Bolso de ocasión · IVA incluido</p>
               <p>Para las ocasiones que se recuerdan. En la mano o cruzado, con la bandolera.</p>
@@ -143,17 +195,20 @@
                 <div><dt>Cierre</dt><dd>Cierre de latón en la solapa</dd></div>
                 <div><dt>Interior</dt><dd>Forro de algodón y bolsillo plano</dd></div>
                 <div><dt>Herrajes</dt><dd>Latón cepillado</dd></div>
+                <div><dt>Diseño y confección</dt><dd>Diseñado en Allariz y cosido en Padrón</dd></div>
                 <div>
                   <dt>Colores</dt>
                   <dd>
+                    <!-- Botones de color: al tocar uno, se ve la primera foto de ese color -->
                     <ul class="colores">
-                      <li><span class="muestra muestra--vino"></span>Vino</li>
-                      <li><span class="muestra muestra--arena"></span>Arena</li>
+                      <li><button type="button" class="color" data-color="Vino" aria-pressed="true"><span class="muestra muestra--vino"></span>Vino</button></li>
+                      <li><button type="button" class="color" data-color="Arena" aria-pressed="false"><span class="muestra muestra--arena"></span>Arena</button></li>
                     </ul>
+                    <p class="colores__aviso" aria-live="polite"></p>
                   </dd>
                 </div>
               </dl>
-              <a href="#preventa" class="boton boton--ancho" data-modelo="Ulla · 495 €">Reservar</a>
+              <a href="#formulario" class="boton boton--ancho" data-modelo="Ulla · 495 €">Reservar</a>
             </div>
           </article>
 
@@ -252,7 +307,6 @@
           <h3 class="preventa__subtitulo">Al estar en la lista</h3>
           <ul class="ventajas">
             <li>Acceso anticipado a la preventa</li>
-            <li>Envío y devolución gratuitos</li>
             <li>Opción de regalo con mensaje</li>
           </ul>
         </div>
@@ -286,20 +340,23 @@
     </section>
 
     <!-- ============================================================
-         5) REDES Y CONTACTO. Datos provisionales: cámbialos aquí.
+         5) REDES Y CONTACTO. Solo texto, SIN enlaces: las cuentas y el
+         dominio son inventados y podrían ser de otra persona.
          ============================================================ -->
-    <section id="contacto" class="seccion contenedor contacto">
+    <section id="contacto" class="seccion contacto">
+      <!-- Fondo: la misma foto de orujo que la portada, oscurecida -->
+      <img class="contacto__fondo" src="img/orujo-fondo.jpg" alt="" width="1254" height="1254" loading="lazy">
       <p class="etiqueta">Contacto</p>
       <h2>Síguenos de cerca</h2>
       <p class="seccion__intro">
         Contamos el proceso, del orujo al taller, en nuestras redes.
       </p>
       <ul class="redes">
-        <li><a href="https://www.instagram.com/oruxo" target="_blank" rel="noopener">Instagram<span>@oruxo</span></a></li>
-        <li><a href="https://www.tiktok.com/@oruxo" target="_blank" rel="noopener">TikTok<span>@oruxo</span></a></li>
-        <li><a href="mailto:hola@oruxo.es">Correo<span>hola@oruxo.es</span></a></li>
+        <li>Instagram <span>@oruxo</span></li>
+        <li>TikTok <span>@oruxo</span></li>
+        <li>Correo <span>hola@oruxo.es</span></li>
       </ul>
-      <p class="nota">Diseño en Allariz (Ourense) · Confección en Padrón (A Coruña)</p>
+      <p class="nota">Diseño en Allariz (Ourense) · Confección en Padrón (A&nbsp;Coruña)</p>
     </section>
 
   </main>
@@ -312,9 +369,10 @@
       <img class="pie__logo" src="img/logo-crema.png" alt="OruXo" width="476" height="120" loading="lazy">
       <p>
         OruXo es una marca ficticia creada para la asignatura de Dirección
-        Comercial del Grado en ADE de la Universidade da Coruña, curso
-        2026/27, a partir de un plan de marketing elaborado en grupo. Web y
-        pitch de lanzamiento de Enrique Álvarez Cosmea.
+        Comercial del Grado en Administración y Dirección de Empresas de la
+        Universidade da Coruña, curso 2026/27. Plan de marketing de Rubén
+        Arrojo, Enrique Álvarez, Lydia Gómez e Icía Fernández; web y pitch de
+        lanzamiento de Enrique Álvarez Cosmea.
       </p>
       <p>
         No se venden productos ni se cobran pagos. Vegea y Ana Muñiz, S.L.
@@ -325,7 +383,34 @@
     </div>
   </footer>
 
+  <!-- ============================================================
+       VISOR A PANTALLA COMPLETA (oculto hasta que se abre una foto).
+       Lo rellena js/galeria.js con las fotos del bolso elegido.
+       ============================================================ -->
+  <div id="visor" class="visor" role="dialog" aria-modal="true" aria-label="Fotos ampliadas" hidden>
+    <div class="visor__barra">
+      <p class="visor__contador" aria-live="polite"></p>
+      <button type="button" class="visor__cerrar" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div class="visor__escenario">
+      <img class="visor__imagen" src="img/arnoia.jpg" alt="" loading="lazy">
+    </div>
+    <button type="button" class="visor__flecha visor__flecha--anterior" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+    </button>
+    <button type="button" class="visor__flecha visor__flecha--siguiente" aria-label="Foto siguiente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
+    </button>
+    <p class="visor__pie"></p>
+  </div>
+
   <!-- Nuestro pequeño script: botón «Reservar» y envío del formulario -->
   <script src="js/main.js"></script>
+  <!-- Galería: miniaturas, botones de color y visor a pantalla completa -->
+  <script src="js/galeria.js"></script>
+  <!-- Animaciones: fotos que se despliegan, textos que aparecen y cabecera -->
+  <script src="js/efectos.js"></script>
 </body>
 </html>

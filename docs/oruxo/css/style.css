@@ -129,6 +129,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   outline: 2px solid var(--vino);
   outline-offset: 3px;
 }
+/* Sobre fondo uva el contorno vino casi no se ve (1,9:1): allí va en oro */
+.seccion--uva :focus-visible { outline-color: var(--oro); }
 
 
 /* ---------- 4. Cabecera fija ---------- */
@@ -167,6 +169,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .portada__imagen { margin: 0; }
 .portada__imagen img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+/* El fondo de orujo solo se usa en ordenador (ver más abajo) */
+.portada__fondo { display: none; }
 
 
 /* ---------- 6. Secciones genéricas ---------- */
@@ -345,9 +349,44 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .formulario__estado { margin: 6px 0 0; font-size: 0.92rem; color: var(--oro); min-height: 1.5em; }
 
 
-/* ---------- 11. Contacto ---------- */
-.contacto { text-align: center; }
-.contacto .seccion__intro { margin: 0 auto 32px; }
+/* ---------- 11. Contacto ----------
+   Fondo de orujo oscurecido (la misma foto que la portada), para que
+   el final de la página sea un solo tramo oscuro: preventa, contacto
+   y pie. La textura distingue el contacto de las bandas lisas. */
+.contacto {
+  position: relative;
+  overflow: hidden;                 /* la foto no se sale de la sección */
+  padding-left: var(--margen-lateral);
+  padding-right: var(--margen-lateral);
+  background: var(--uva);           /* por si la foto tarda en cargar */
+  color: var(--crema);
+  text-align: center;
+}
+.contacto__fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+/* Capa de uva negra al 85 % (algo más que en la portada: con el 82 %,
+   en pantallas muy anchas la etiqueta en oro quedaba en 4,49:1, justo
+   por debajo del contraste AA) */
+.contacto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(42, 23, 32, 0.85);
+  z-index: 1;
+}
+/* El contenido, por encima de la foto y de la capa */
+.contacto > :not(.contacto__fondo) { position: relative; z-index: 2; }
+
+.contacto .etiqueta { color: var(--oro); }
+.contacto h2 { color: var(--crema); }
+.contacto .seccion__intro { margin: 0 auto 32px; color: var(--crema); }
+.contacto .nota { color: var(--crema); }
 .redes {
   list-style: none;
   margin: 0 0 32px;
@@ -355,27 +394,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   display: grid;
   gap: 12px;
 }
-.redes a {
+.redes li {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 18px 20px;
-  border: 1px solid var(--piedra);
-  text-decoration: none;
-  color: var(--uva);
+  border: 1px solid rgba(245, 239, 230, 0.35);   /* crema translúcido */
+  color: var(--crema);
   font-family: var(--fuente-titulos);
   font-size: 1.45rem;
-  transition: background 0.2s, color 0.2s;
 }
-.redes a span { font-family: var(--fuente-texto); font-size: 0.85rem; color: var(--tinta); }
-.redes a:hover { background: var(--vino); border-color: var(--vino); color: var(--crema); }
-.redes a:hover span { color: var(--arena); }
+.redes li span { font-family: var(--fuente-texto); font-size: 0.85rem; color: var(--crema); }
 
 
 /* ---------- 12. Pie ---------- */
 .pie {
   padding: 52px 0;
   background: var(--uva);
+  border-top: 1px solid rgba(245, 239, 230, 0.12);  /* línea fina entre contacto y pie */
   color: var(--piedra);
   font-size: 0.8rem;
   line-height: 1.6;
@@ -406,15 +442,74 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   }
   .menu a:hover { color: var(--vino); }
 
+  /* Portada en ordenador: dos mitades de la misma altura.
+     Izquierda: texto claro sobre una foto de orujo oscurecida.
+     Derecha: la foto del pueblo. */
   .portada {
     grid-template-columns: 1.1fr 1fr;
-    align-items: center;
-    gap: 64px;
+    align-items: stretch;
+    gap: 0;
     padding-top: 72px;
   }
+  .portada__texto {
+    position: relative;
+    overflow: hidden;              /* la foto de fondo no se sale del panel */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 56px clamp(40px, 5vw, 72px);
+    background: var(--uva);        /* por si la foto de orujo tarda en cargar */
+    color: var(--crema);
+  }
+  /* La foto de orujo cubre todo el panel */
+  .portada__fondo {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  /* Capa de uva negra (#2A1720) al 82 % para que el texto se lea bien.
+     Con el 72 % la etiqueta en oro no llegaba al contraste AA (4,5:1)
+     encima de las pepitas más claras del orujo. */
+  .portada__texto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(42, 23, 32, 0.82);
+    z-index: 1;
+  }
+  /* Todo el texto y los botones, por encima de la foto y la capa */
+  .portada__texto > :not(.portada__fondo) { position: relative; z-index: 2; }
+
+  .portada .etiqueta { color: var(--oro); }
+  .portada__lema { font-size: clamp(2.8rem, 4.4vw, 4.4rem); color: var(--crema); }
+  .portada__lema em { color: var(--crema); }
+  .portada__intro { color: var(--crema); }
+
+  /* Botones en su versión clara */
+  .portada .boton { background: var(--crema); border-color: var(--crema); color: var(--uva); }
+  .portada .boton:hover { background: var(--oro); border-color: var(--oro); }
+  .portada .boton--borde { background: transparent; color: var(--crema); }
+  .portada .boton--borde:hover { background: var(--crema); color: var(--uva); }
+  .portada__texto a:focus-visible { outline-color: var(--oro); }
+
+  /* La foto del pueblo ocupa toda la altura de su mitad */
+  .portada__imagen img { height: 100%; }
 
   .productos { grid-template-columns: 1fr 1fr; gap: 40px; }
   .producto__cuerpo { padding: 36px 36px 40px; }
+  /* Las dos fichas miden lo mismo y «Reservar» va siempre al fondo,
+     así los dos botones quedan a la misma altura aunque un texto
+     ocupe una línea más que el otro */
+  .producto { display: flex; flex-direction: column; }
+  .producto__cuerpo { flex: 1; display: flex; flex-direction: column; }
+  .producto__cuerpo > .boton--ancho { margin-top: auto; }
+  /* En este modo los márgenes no se solapan: el párrafo de antes de la
+     ficha técnica no suma el suyo, para que el hueco siga igual */
+  .producto__cuerpo > p:has(+ .ficha) { margin-bottom: 0; }
 
   /* Banda: foto a la izquierda y frase a la derecha */
   .banda { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }

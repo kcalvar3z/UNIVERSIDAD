@@ -1,0 +1,182 @@
+/* ==============================================================
+   OruXo — efectos de movimiento
+   Animaciones discretas al hacer scroll, al estilo editorial de
+   las marcas de moda: las fotos se despliegan de abajo arriba,
+   los textos aparecen suavemente y la cabecera se esconde al
+   bajar y vuelve al subir.
+
+   Importante:
+   - Estos estilos solo se activan si el JavaScript funciona
+     (la clase «ox-js» la pone efectos.js). Sin JavaScript, la web
+     se ve completa y sin animaciones.
+   - Si la persona tiene activado «reducir movimiento» en su
+     móvil u ordenador, no se anima nada.
+   ============================================================== */
+
+
+/* ---------- Curva y duraciones (cámbialas aquí) ---------- */
+:root {
+  --ox-curva: cubic-bezier(0.22, 0.7, 0.18, 1);  /* arranque rápido, final muy suave */
+  --ox-duracion-foto: 1.5s;
+  --ox-duracion-texto: 0.9s;
+}
+
+
+/* ---------- 1. Fotos que se despliegan ----------
+   efectos.js mete cada foto en un «marco» (.ox-marco) que no deja
+   que la foto se salga de su sitio. La foto empieza oculta y se
+   descubre de abajo arriba, mientras pasa de un poco ampliada a
+   su tamaño. */
+.ox-marco {
+  overflow: hidden;
+  position: relative;
+}
+.ox-marco img {
+  scale: 1;
+  translate: 0 var(--ox-paralaje, 0px);   /* desplazamiento suave (paralaje) */
+  transition: scale 1.2s var(--ox-curva);
+}
+
+.ox-js .ox-marco img {
+  clip-path: inset(100% 0 0 0);             /* cerrada: la foto empieza oculta */
+  scale: 1.15;                              /* y un poco ampliada */
+  transition:
+    clip-path var(--ox-duracion-foto) var(--ox-curva),
+    scale calc(var(--ox-duracion-foto) + 0.4s) var(--ox-curva);
+  transition-delay: var(--ox-retraso, 0s);
+}
+.ox-js .ox-marco.ox-visible img {
+  clip-path: inset(0 0 0 0);                /* abierta de abajo arriba */
+  scale: 1;
+}
+
+/* La foto de la banda del Ulla es algo más grande para que el
+   paralaje no deje ver los bordes */
+.ox-js .banda .ox-marco.ox-visible img { scale: 1.08; }
+
+/* En el ordenador, al pasar el ratón por un bolso, la foto se
+   acerca muy despacio */
+@media (hover: hover) {
+  .producto:hover .ox-marco.ox-visible img { scale: 1.04; }
+}
+
+/* En el ordenador, la foto de «Cómo se hace» va a la derecha.
+   Como ahora la foto está dentro del marco, el orden se lo damos
+   al marco. */
+@media (min-width: 800px) {
+  .material--invertido .ox-marco { order: 2; }
+}
+
+
+/* ---------- 2. Textos que aparecen al bajar ---------- */
+.ox-js .ox-aparece {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity var(--ox-duracion-texto) var(--ox-curva),
+    translate var(--ox-duracion-texto) var(--ox-curva);
+  transition-delay: var(--ox-retraso, 0s);   /* para que las listas salgan una a una */
+}
+.ox-js .ox-aparece.ox-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+
+/* ---------- 3. Portada al abrir la página ----------
+   El lema entra en dos tiempos: primero «Nace del orujo.» y
+   después «Se diseña en Allariz.» */
+.ox-js .portada__lema,
+.ox-js .portada__lema em {
+  display: block;
+  opacity: 0;
+  translate: 0 0.35em;
+  animation: ox-entrada 1.1s var(--ox-curva) forwards;
+}
+.ox-js .portada__lema { animation-delay: 0.1s; }
+.ox-js .portada__lema em { animation-delay: 0.45s; }
+
+@keyframes ox-entrada {
+  to { opacity: 1; translate: 0 0; }
+}
+
+
+/* ---------- 4. Cabecera que se esconde al bajar ---------- */
+.cabecera {
+  transition: translate 0.45s var(--ox-curva), box-shadow 0.3s;
+}
+.cabecera.ox-oculta { translate: 0 -100%; }
+.cabecera.ox-con-sombra { box-shadow: 0 6px 24px rgba(42, 23, 32, 0.06); }
+
+
+/* ---------- 5. Menú y botones ---------- */
+
+/* Línea fina que crece bajo los enlaces del menú */
+.menu a {
+  position: relative;
+  padding-bottom: 4px;
+}
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ox-curva);
+}
+.menu a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Botones: el color de fondo «barre» de izquierda a derecha */
+.boton {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.45s var(--ox-curva), border-color 0.45s var(--ox-curva);
+}
+.boton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ox-barrido, var(--uva));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.55s var(--ox-curva);
+}
+.boton:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+/* Quitamos el cambio de fondo brusco de style.css: ahora lo hace
+   el barrido */
+.boton:hover { background: var(--vino); border-color: var(--uva); }
+.boton--borde { --ox-barrido: var(--vino); }
+.boton--borde:hover { background: transparent; border-color: var(--vino); }
+.boton--claro { --ox-barrido: var(--oro); }
+.boton--claro:hover { background: var(--crema); border-color: var(--oro); }
+
+
+/* ---------- 6. Respeto a «reducir movimiento» ----------
+   Si la persona lo tiene activado, todo aparece sin animación. */
+@media (prefers-reduced-motion: reduce) {
+  .ox-js .ox-marco img,
+  .ox-js .ox-aparece,
+  .ox-js .portada__lema,
+  .ox-js .portada__lema em {
+    clip-path: none !important;
+    opacity: 1 !important;
+    translate: none !important;
+    scale: 1 !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .cabecera.ox-oculta { translate: none; }
+  html { scroll-behavior: auto; }
+}

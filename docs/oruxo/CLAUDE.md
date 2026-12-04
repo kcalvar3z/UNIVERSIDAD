@@ -30,7 +30,7 @@ parecer una marca real, pero el pie deja claro que es académica.
 
 | Modelo | Tipo | Precio | Medidas (an × al × fo) | Colores |
 |--------|------|--------|------------------------|---------|
-| Arnoia | Bolso mediano tipo tote | 380 € | 38 × 30 × 14 cm | Vino, Arena, Piedra |
+| Arnoia | Mediano, tipo tote | 380 € | 38 × 30 × 14 cm | Vino, Arena, Piedra |
 | Ulla | Bolso de ocasión de solapa | 495 € | 26 × 18 × 9 cm | Vino, Arena |
 
 Fichas completas (asa, cierre, interior, herrajes, cuidados) en
@@ -43,8 +43,9 @@ Fichas completas (asa, cierre, interior, herrajes, cuidados) en
   10 de diciembre.
 - Lanzamiento público: 4 de noviembre de 2027.
 - Primera serie: 300 bolsos (215 Arnoia, 85 Ulla).
-- **Sin descuentos** (la estrategia del pitch no los usa). Ventajas:
-  acceso anticipado, envío y devolución gratuitos, regalo con mensaje.
+- **Sin descuentos** (la estrategia del pitch no los usa). Ventajas de
+  la lista: acceso anticipado y regalo con mensaje. El envío y la
+  devolución gratuitos son para todas las clientas (ver más abajo).
 - No llamarlo «edición limitada»: la serie se puede reponer.
 
 ### Texto del material: reglas
@@ -67,11 +68,15 @@ Fuentes del texto:
 
 ## Estructura de archivos
 
-```
+```text
 docs/oruxo/
 ├── index.html          # toda la web (una sola página)
 ├── css/style.css       # todos los estilos
+├── css/efectos.css     # animaciones al hacer scroll (solo con JS)
 ├── js/main.js          # botón «Reservar» + aviso del formulario
+├── js/efectos.js       # activa las animaciones y la cabecera que se esconde
+├── css/galeria.css     # galería de las fichas y visor a pantalla completa
+├── js/galeria.js       # miniaturas, botones de color, visor y zoom
 ├── img/                # imágenes ya optimizadas (las que usa la web)
 ├── material-marca/     # originales del autor: NO se suben a git
 └── CLAUDE.md           # este archivo
@@ -88,7 +93,7 @@ para alguien sin formación técnica.
 | `--arena` | `#EAE0D2` | Bandas y fichas alternas |
 | `--piedra` | `#CDBFAF` | Líneas, bordes y separadores |
 | `--vino` | `#7E2A44` | Acento, precios, botones y enlaces |
-| `--oro` | `#C8A46A` | Detalles sobre fondos oscuros, **nunca** texto sobre crema |
+| `--oro` | `#C8A46A` | Detalles sobre fondos oscuros; **nunca** sobre crema |
 | `--tinta` | `#4D3B40` | Texto secundario |
 | `--uva` | `#2A1720` | Texto principal, bandas oscuras y pie |
 
@@ -112,8 +117,13 @@ Todas generadas con IA (se indica en el pie). Optimizadas desde
 | `ocasion.jpg` (4:5) | `ulla-uso-vinedo.jpg` | Banda «ocasiones» |
 | `material.jpg` (4:3) | `material-detalle.jpg` | Sección material |
 | `proceso.jpg` (4:3) | `del-orujo-al-bolso.jpg` | «Cómo se hace» |
+| `orujo-fondo.jpg` (1:1) | `orujo-fondo.png` | Fondo portada (PC) y contacto |
 | `compartir.jpg` (1200 × 630) | logo + portada | Vista previa al compartir |
 | `logo-vino.png`, `logo-crema.png` | logos del autor | Cabecera y pie |
+
+`orujo-fondo.jpg` (1254 × 1254) va bajo una capa uva: al 82 % en la
+portada y al 85 % en Contacto, para que todo el texto cumpla el
+contraste AA (medido sobre las zonas más claras del orujo).
 
 `coleccion.png` **no se usa**: sus Arnoia no coinciden con el modelo de
 la ficha. Si se regenera con el modelo correcto, puede ir como banda de
@@ -122,6 +132,40 @@ colección.
 Para sustituir una imagen: mismo nombre y misma proporción, o cambiar
 la ruta en `index.html`.
 
+### Galería de las fichas
+
+Cada ficha tiene una lista de fotos en `index.html` (una línea por foto,
+con archivo, color, pie del visor y texto alternativo). Las que no
+existen en `img/` se ocultan solas, así que se pueden ir añadiendo poco
+a poco sin tocar el código.
+
+- Formato: JPG 4:5 (1080 × 1350 o 1120 × 1400; máximo 1600 px de
+  alto), menos de 300 KB.
+- Miniatura opcional en `img/mini/` (240 × 300, mismo nombre); si no
+  está, se usa la foto grande.
+- `img/ulla-vino-cierre.jpg` es un recorte 4:5 de `material-detalle.jpg`
+  para la galería; `material.jpg` (4:3) sigue en la sección del
+  material.
+- Si un color aún no tiene fotos, su botón muestra «Pronto, fotos en …».
+
+Fotos de la galería del Arnoia ya añadidas (originales PNG en
+`material-marca/` con el mismo nombre; en `img/` a 1120 × 1400):
+`arnoia-vino-uso`, `arnoia-arena-uso`, `arnoia-vino-lateral`,
+`arnoia-vino-interior`, `arnoia-vino-detalle` y `arnoia-arena-frente`
+(JPG; en `img/` se le limpió una línea vino en el borde izquierdo).
+
+Fotos de la galería del Ulla ya añadidas: `ulla-vino-lateral` (PNG,
+1120 × 1400) y `ulla-arena-frente` (PNG cuadrado recortado a 4:5,
+1003 × 1254, sin ampliar). El detalle del cierre es `ulla-vino-cierre`
+(el recorte 4:5 de `material.jpg`).
+
+Las fotos que ya salen en otras partes de la web (`portada.jpg`, la del
+pueblo, y `ocasion.jpg`, la de la boda) **no van en las galerías**.
+
+Fotos previstas que **aún faltan** (el autor las irá pasando):
+`arnoia-piedra-frente` (enviada por el chat, falta el archivo),
+`ulla-vino-abierto`, `ulla-arena-uso`.
+
 ## Formulario y pie (decisiones del autor)
 
 - El formulario de la lista de espera es **de demostración**: no envía
@@ -129,19 +173,22 @@ la ruta en `index.html`.
   consentimiento. Al pulsar el botón muestra «OruXo es un proyecto
   académico: esta lista no recoge datos.» No conectarlo sin que el autor
   lo pida.
-- El pie no nombra a los miembros del equipo, solo «plan de marketing
-  elaborado en grupo» y la autoría de la web y el pitch.
-
-## Pendiente del autor
-
-- **Redes y correo** (`#contacto`): ahora `@oruxo` y `hola@oruxo.es`
-  son marcadores.
+- El pie es el texto de `REQUISITOS.md` §12, con los cuatro nombres del
+  equipo (visto bueno de todos confirmado por el autor).
+- Contacto: `@oruxo` y `hola@oruxo.es` se muestran **solo como texto, sin
+  enlaces**, porque esas cuentas y ese dominio pueden ser de otra persona.
+  El autor no va a crear cuentas: no volver a sugerirlo.
+- «Envío y devolución gratuitos» es para todas las clientas, no una
+  ventaja de la lista de espera: no ponerlo en esa lista.
+- «Reservar» lleva a `#formulario` y deja el modelo elegido en el
+  desplegable (`js/main.js`, solo enlaces `a[data-modelo]`: las galerías
+  también usan `data-modelo`).
 
 ## Vista previa y publicación
 
 ```bash
-cd docs && python3 -m http.server 8000
-# abrir el puerto 8000 y entrar en /oruxo/
+cd docs/oruxo && python3 -m http.server 8001
+# abrir el puerto 8001 (el 8000 se usa para la web personal)
 ```
 
 GitHub Pages ya publica `docs/` desde `main`. URL del QR:

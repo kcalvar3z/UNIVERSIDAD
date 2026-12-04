@@ -9,12 +9,14 @@
 
 
 /* ---------- 1. Botones «Reservar» ---------- */
-// Buscamos todos los botones que tengan el dato «data-modelo»
-document.querySelectorAll("[data-modelo]").forEach(function (boton) {
+// Buscamos los enlaces «Reservar»: son los enlaces (<a>) con el dato
+// «data-modelo». Ojo: solo enlaces, porque las galerías también llevan
+// «data-modelo» y, si no, al tocar una foto se borraba el modelo elegido.
+document.querySelectorAll("a[data-modelo]").forEach(function (boton) {
   boton.addEventListener("click", function () {
     // Elegimos el modelo en el desplegable del formulario
     document.getElementById("modelo").value = boton.dataset.modelo;
-    // (El salto hasta el formulario lo hace el propio enlace #preventa)
+    // (El salto hasta el formulario lo hace el propio enlace #formulario)
   });
 });
 
