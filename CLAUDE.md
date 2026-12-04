@@ -1,5 +1,16 @@
 # CLAUDE.md — Contexto para trabajos universitarios
 
+## Misión de este repositorio
+
+Ahora mismo, el objetivo principal es la **web de OruXo**
+(`docs/oruxo/`): la web estática de una marca ficticia de bolsos de
+Allariz para un trabajo de la universidad. Se publica con GitHub Pages
+y se abrirá desde un QR durante la presentación. Sus reglas concretas
+están en `docs/oruxo/CLAUDE.md`.
+
+Además, el repositorio contiene la web personal (`docs/`) y sirve de
+espacio general para otros trabajos de la carrera, incluido el TFG.
+
 ## Quién soy y para qué uso esto
 
 - Estudiante del Doble Grado en Derecho y Administración y Dirección de
@@ -121,7 +132,9 @@ nivel de exigencia superior al resto de trabajos.
 /
 ├── CLAUDE.md   # este archivo: contexto general
 ├── README.md
-├── docs/       # web personal (GitHub Pages); tiene su propio CLAUDE.md
+├── docs/       # publicado con GitHub Pages (repo público)
+│   ├── ...     # web personal; tiene su propio CLAUDE.md
+│   └── oruxo/  # web de OruXo (trabajo); tiene su propio CLAUDE.md
 ├── .venv/      # entorno Python con markitdown (no se sube a git)
 └── ...         # una carpeta por asignatura o trabajo, según haga falta
 ```

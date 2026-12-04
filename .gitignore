@@ -9,3 +9,7 @@ __pycache__/
 # Sistema / editor
 .DS_Store
 Thumbs.db
+
+# Originales de marca de OruXo (pesados; la web usa las versiones de img/)
+docs/oruxo/material-marca/
+docs/oruxo/material-marca.zip

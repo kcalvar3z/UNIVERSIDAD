@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Hace que la página se adapte al ancho de la pantalla (clave para el QR en móvil) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OruXo · Bolsos que nacen del orujo</title>
+  <meta name="description" content="Bolsos diseñados en Allariz y cosidos en Padrón con un biomaterial que nace del orujo del vino italiano. Proyecto académico.">
+  <!-- Color de la barra del navegador en el móvil -->
+  <meta name="theme-color" content="#F5EFE6">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Vista previa al compartir el enlace (WhatsApp, Instagram, LinkedIn…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://kcalvar3z.github.io/UNIVERSIDAD/oruxo/">
+  <meta property="og:title" content="OruXo · Nace del orujo. Se diseña en Allariz.">
+  <meta property="og:description" content="Arnoia y Ulla, la primera colección de bolsos de OruXo.">
+  <meta property="og:image" content="https://kcalvar3z.github.io/UNIVERSIDAD/oruxo/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fuentes de Google: Cormorant Garamond (títulos y precios) y Rubik (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Nuestra hoja de estilos -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ============================================================
+       CABECERA: logotipo y menú. Se queda fija arriba al hacer
+       scroll. En el móvil solo se ven el logo y «Lista de espera».
+       ============================================================ -->
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a href="#inicio" class="logo">
+        <img src="img/logo-vino.png" alt="OruXo" width="476" height="120">
+      </a>
+      <nav class="menu" aria-label="Menú principal">
+        <a href="#coleccion">Colección</a>
+        <a href="#material">El material</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a href="#preventa" class="boton boton--pequeno">Lista de espera</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         1) PORTADA: lema, frase corta y foto principal.
+         ============================================================ -->
+    <section id="inicio" class="portada contenedor">
+      <div class="portada__texto">
+        <p class="etiqueta">Bolsos · Allariz, Galicia</p>
+        <!-- LEMA: es el mismo que el de las diapositivas del pitch -->
+        <h1 class="portada__lema">Nace del orujo. <em>Se diseña en Allariz.</em></h1>
+        <p class="portada__intro">
+          Bolsos de un biomaterial hecho con los restos que deja el vino,
+          diseñados en Allariz y cosidos en un taller de Padrón.
+        </p>
+        <div class="botones">
+          <a href="#coleccion" class="boton">Ver la colección</a>
+          <a href="#preventa" class="boton boton--borde">Quiero estar en la lista</a>
+        </div>
+      </div>
+      <figure class="portada__imagen">
+        <img src="img/portada.jpg" alt="Una mujer pasea por un pueblo gallego de piedra con el bolso Arnoia en color vino al hombro" width="1080" height="1350">
+      </figure>
+    </section>
+
+    <!-- ============================================================
+         2) COLECCIÓN: los dos bolsos, cada uno con su ficha.
+         El botón «Reservar» lleva a la lista con el modelo ya elegido.
+         ============================================================ -->
+    <section id="coleccion" class="seccion seccion--arena">
+      <div class="contenedor">
+        <header class="seccion__cabecera">
+          <p class="etiqueta">Primera colección</p>
+          <h2>Arnoia y Ulla</h2>
+          <p class="seccion__intro">
+            Dos bolsos con nombre de río gallego: el Arnoia pasa por
+            Allariz, donde se diseñan, y el Ulla por Padrón, donde se cosen.
+          </p>
+        </header>
+
+        <div class="productos">
+
+          <!-- PRODUCTO 1: Arnoia, bolso mediano -->
+          <article class="producto">
+            <img class="producto__imagen" src="img/arnoia.jpg" alt="Bolso Arnoia en color vino sobre un bloque de travertino" width="1080" height="1350" loading="lazy">
+            <div class="producto__cuerpo">
+              <div class="producto__titulo">
+                <h3>Arnoia</h3>
+                <p class="producto__precio">380 €</p>
+              </div>
+              <p class="producto__tipo">Bolso mediano · IVA incluido</p>
+              <p>El bolso de todos los días. Blando, amplio y ligero, con doble asa para llevarlo al hombro.</p>
+              <!-- Ficha técnica: cambia aquí cualquier dato -->
+              <dl class="ficha">
+                <div><dt>Tipo</dt><dd>Bolso de hombro blando, tipo tote</dd></div>
+                <div><dt>Medidas aprox.</dt><dd>38 × 30 × 14 cm (ancho × alto × fondo)</dd></div>
+                <div><dt>Material</dt><dd>Biomaterial elaborado a partir de orujo de uva (Vegea, Italia)</dd></div>
+                <div><dt>Asa</dt><dd>Doble asa redonda de hombro, del mismo material; caída de unos 24 cm</dd></div>
+                <div><dt>Cierre</dt><dd>Magnético</dd></div>
+                <div><dt>Interior</dt><dd>Forro de algodón y bolsillo con cremallera</dd></div>
+                <div><dt>Herrajes</dt><dd>Remaches de latón cepillado</dd></div>
+                <div>
+                  <dt>Colores</dt>
+                  <dd>
+                    <ul class="colores">
+                      <li><span class="muestra muestra--vino"></span>Vino</li>
+                      <li><span class="muestra muestra--arena"></span>Arena</li>
+                      <li><span class="muestra muestra--piedra"></span>Piedra</li>
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+              <a href="#preventa" class="boton boton--ancho" data-modelo="Arnoia · 380 €">Reservar</a>
+            </div>
+          </article>
+
+          <!-- PRODUCTO 2: Ulla, bolso de ocasión -->
+          <article class="producto">
+            <img class="producto__imagen" src="img/ulla.jpg" alt="Bolso Ulla en color vino con bandolera, sobre lino y piedra" width="1080" height="1350" loading="lazy">
+            <div class="producto__cuerpo">
+              <div class="producto__titulo">
+                <h3>Ulla</h3>
+                <p class="producto__precio">495 €</p>
+              </div>
+              <p class="producto__tipo">Bolso de ocasión · IVA incluido</p>
+              <p>Para las ocasiones que se recuerdan. En la mano o cruzado, con la bandolera.</p>
+              <dl class="ficha">
+                <div><dt>Tipo</dt><dd>Bolso estructurado de solapa</dd></div>
+                <div><dt>Medidas aprox.</dt><dd>26 × 18 × 9 cm (ancho × alto × fondo)</dd></div>
+                <div><dt>Material</dt><dd>Biomaterial elaborado a partir de orujo de uva (Vegea, Italia)</dd></div>
+                <div><dt>Asa</dt><dd>Asa de mano fija y bandolera desmontable y regulable</dd></div>
+                <div><dt>Cierre</dt><dd>Cierre de latón en la solapa</dd></div>
+                <div><dt>Interior</dt><dd>Forro de algodón y bolsillo plano</dd></div>
+                <div><dt>Herrajes</dt><dd>Latón cepillado</dd></div>
+                <div>
+                  <dt>Colores</dt>
+                  <dd>
+                    <ul class="colores">
+                      <li><span class="muestra muestra--vino"></span>Vino</li>
+                      <li><span class="muestra muestra--arena"></span>Arena</li>
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+              <a href="#preventa" class="boton boton--ancho" data-modelo="Ulla · 495 €">Reservar</a>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="cuidados">
+          <strong>Cuidados.</strong> Limpiar con un paño suave y húmedo.
+          Evitar fuentes de calor directo y guardar en su funda de algodón.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BANDA DE OCASIÓN: una foto grande del Ulla en uso.
+         ============================================================ -->
+    <section class="banda" aria-label="El Ulla en una boda">
+      <img src="img/ocasion.jpg" alt="Una invitada lleva el bolso Ulla en la mano durante una boda en un viñedo al atardecer" width="1080" height="1350" loading="lazy">
+      <div class="banda__texto">
+        <p class="etiqueta etiqueta--oro">Ulla</p>
+        <p class="banda__frase">Para las ocasiones que se recuerdan.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3) EL MATERIAL: explicado con honestidad, sin exagerar.
+         Fuentes del texto en docs/oruxo/CLAUDE.md
+         ============================================================ -->
+    <section id="material" class="seccion">
+      <div class="contenedor">
+        <header class="seccion__cabecera">
+          <p class="etiqueta">El material</p>
+          <h2>La uva, <em>en otra forma.</em></h2>
+        </header>
+
+        <div class="material">
+          <img class="material__imagen" src="img/material.jpg" alt="Detalle del biomaterial color vino con costura y cierre de latón" width="1440" height="1080" loading="lazy">
+          <div class="material__texto">
+            <p class="material__destacado">
+              El exterior de cada bolso es un biomaterial que la empresa
+              italiana Vegea fabrica en Italia desde 2016 con los restos que
+              deja la elaboración del vino: hollejos, semillas y raspones.
+            </p>
+            <p>
+              No es piel animal. Como la mayoría de los biomateriales, une la
+              materia vegetal con un recubrimiento de poliuretano de base
+              acuosa sobre un soporte textil, así que no lo presentamos como
+              un material cien por cien natural.
+            </p>
+            <p>
+              Lo diseñamos en Allariz y lo cose un taller de Padrón con más
+              de treinta años de oficio.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cómo se hace: foto + recorrido Italia → Allariz → Padrón -->
+        <div class="material material--invertido">
+          <img class="material__imagen" src="img/proceso.jpg" alt="Cuenco de orujo de uva, rollo de biomaterial, tijeras e hilo sobre una mesa de madera" width="1440" height="1080" loading="lazy">
+          <div class="material__texto">
+            <h3>Cómo se hace</h3>
+            <ol class="recorrido">
+              <li><span>Italia</span>Vegea transforma el orujo del vino en el material.</li>
+              <li><span>Allariz</span>Diseñamos cada modelo.</li>
+              <li><span>Padrón</span>Un taller de marroquinería lo corta y lo cose.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4) PREVENTA: lista de espera, sin pagos ni descuentos.
+         El formulario es de DEMOSTRACIÓN: no envía ni guarda datos;
+         al pulsar el botón solo muestra un aviso de proyecto académico.
+         ============================================================ -->
+    <section id="preventa" class="seccion seccion--uva">
+      <div class="contenedor preventa">
+        <div class="preventa__texto">
+          <p class="etiqueta etiqueta--oro">Preventa · Otoño de 2027</p>
+          <h2>Preventa para la lista de espera</h2>
+          <p>
+            Las personas de la lista podrán reservar su bolso desde el
+            15 de octubre de 2027, antes del lanzamiento, con entrega
+            garantizada antes del 10 de diciembre. La primera serie es de
+            300 bolsos.
+          </p>
+
+          <!-- Calendario del lanzamiento -->
+          <ol class="fechas">
+            <li><span>Septiembre 2027</span>Se abre la lista de espera</li>
+            <li><span>15 oct 2027</span>Preventa solo para la lista</li>
+            <li><span>4 nov 2027</span>Lanzamiento público</li>
+          </ol>
+
+          <!-- Ventajas que no tocan el precio -->
+          <h3 class="preventa__subtitulo">Al estar en la lista</h3>
+          <ul class="ventajas">
+            <li>Acceso anticipado a la preventa</li>
+            <li>Envío y devolución gratuitos</li>
+            <li>Opción de regalo con mensaje</li>
+          </ul>
+        </div>
+
+        <form id="formulario" class="formulario">
+
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+
+          <label for="modelo">Modelo que te interesa</label>
+          <select id="modelo" name="modelo">
+            <option>Aún no lo sé</option>
+            <option>Arnoia · 380 €</option>
+            <option>Ulla · 495 €</option>
+          </select>
+
+          <label for="color">Color preferido</label>
+          <select id="color" name="color">
+            <option>Sin preferencia</option>
+            <option>Vino</option>
+            <option>Arena</option>
+            <option>Piedra (solo Arnoia)</option>
+          </select>
+
+          <button type="submit" class="boton boton--claro boton--ancho">Quiero estar en la lista</button>
+          <p class="formulario__aviso">Proyecto académico. No se venden productos ni se cobran pagos.</p>
+          <!-- Aquí aparece el aviso de demostración -->
+          <p id="formulario-estado" class="formulario__estado" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5) REDES Y CONTACTO. Datos provisionales: cámbialos aquí.
+         ============================================================ -->
+    <section id="contacto" class="seccion contenedor contacto">
+      <p class="etiqueta">Contacto</p>
+      <h2>Síguenos de cerca</h2>
+      <p class="seccion__intro">
+        Contamos el proceso, del orujo al taller, en nuestras redes.
+      </p>
+      <ul class="redes">
+        <li><a href="https://www.instagram.com/oruxo" target="_blank" rel="noopener">Instagram<span>@oruxo</span></a></li>
+        <li><a href="https://www.tiktok.com/@oruxo" target="_blank" rel="noopener">TikTok<span>@oruxo</span></a></li>
+        <li><a href="mailto:hola@oruxo.es">Correo<span>hola@oruxo.es</span></a></li>
+      </ul>
+      <p class="nota">Diseño en Allariz (Ourense) · Confección en Padrón (A Coruña)</p>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       6) PIE: aviso de proyecto académico y autoría.
+       ============================================================ -->
+  <footer class="pie">
+    <div class="contenedor">
+      <img class="pie__logo" src="img/logo-crema.png" alt="OruXo" width="476" height="120" loading="lazy">
+      <p>
+        OruXo es una marca ficticia creada para la asignatura de Dirección
+        Comercial del Grado en ADE de la Universidade da Coruña, curso
+        2026/27, a partir de un plan de marketing elaborado en grupo. Web y
+        pitch de lanzamiento de Enrique Álvarez Cosmea.
+      </p>
+      <p>
+        No se venden productos ni se cobran pagos. Vegea y Ana Muñiz, S.L.
+        son empresas reales citadas como proveedores previstos en el plan,
+        sin relación comercial con el proyecto. Logotipo e imágenes
+        generados con inteligencia artificial.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Nuestro pequeño script: botón «Reservar» y envío del formulario -->
+  <script src="js/main.js"></script>
+</body>
+</html>

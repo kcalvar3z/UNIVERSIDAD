@@ -6,3 +6,5 @@ Espacio de trabajo para tareas universitarias con Claude Code.
   fiscalidad, herramientas).
 - `docs/`: web personal, publicada con GitHub Pages en
   <https://kcalvar3z.github.io/UNIVERSIDAD/>.
+- `docs/oruxo/`: web de OruXo, marca ficticia de bolsos (trabajo
+  universitario), en <https://kcalvar3z.github.io/UNIVERSIDAD/oruxo/>.

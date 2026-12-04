@@ -1,0 +1,433 @@
+/* ==============================================================
+   OruXo — hoja de estilos
+   Primero los estilos del MÓVIL; al final, los cambios para
+   pantallas grandes (a partir de 800 px de ancho).
+   ============================================================== */
+
+
+/* ---------- 1. Colores y medidas de la marca ----------
+   Misma paleta que el pitch. Cambia un color aquí y cambiará en
+   toda la web. Regla: el oro NUNCA como texto sobre crema (no se lee
+   bien); solo sobre uva negra o vino. */
+:root {
+  --crema: #F5EFE6;    /* fondo general */
+  --arena: #EAE0D2;    /* bandas y fichas alternas */
+  --piedra: #CDBFAF;   /* líneas, bordes y separadores */
+  --vino: #7E2A44;     /* acento, precios, botones y enlaces */
+  --oro: #C8A46A;      /* detalles finos sobre fondos oscuros */
+  --tinta: #4D3B40;    /* texto secundario */
+  --uva: #2A1720;      /* texto principal, bandas oscuras y pie */
+  --blanco-roto: #FBF8F3;
+
+  /* Colores de los bolsos (muestras de las fichas) */
+  --bolso-vino: #7E2A44;
+  --bolso-arena: #D8C6AE;
+  --bolso-piedra: #B8B0A5;
+
+  --fuente-titulos: "Cormorant Garamond", Georgia, serif;
+  --fuente-texto: "Rubik", system-ui, -apple-system, sans-serif;
+
+  --margen-lateral: 24px;
+  --espacio-seccion: 72px;   /* aire entre secciones en móvil */
+  --ancho-maximo: 1120px;
+}
+
+
+/* ---------- 2. Ajustes básicos ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;     /* desplazamiento suave al pulsar enlaces */
+  scroll-padding-top: 72px;    /* que la cabecera fija no tape los títulos */
+}
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--uva);
+  font-family: var(--fuente-texto);
+  font-weight: 300;
+  font-size: 1.0625rem;        /* 17 px */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0 0 0.5em;
+}
+h2 { font-size: clamp(2.3rem, 8vw, 3.6rem); }
+h3 { font-size: 1.7rem; }
+h1 em, h2 em { color: var(--vino); }
+
+p { margin: 0 0 1em; }
+a { color: var(--vino); }
+strong { font-weight: 500; }
+
+/* Caja centrada con márgenes laterales que usan casi todas las secciones */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0 var(--margen-lateral);
+}
+
+/* Texto pequeño en mayúsculas encima de los títulos */
+.etiqueta {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vino);
+  margin-bottom: 1.2em;
+}
+.etiqueta--oro { color: var(--oro); }   /* solo sobre fondo oscuro */
+
+.nota { font-size: 0.85rem; color: var(--tinta); }
+
+
+
+/* ---------- 3. Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 15px 26px;
+  border: 1px solid var(--vino);
+  border-radius: 2px;
+  background: var(--vino);
+  color: var(--crema);
+  font-family: var(--fuente-texto);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.boton:hover { background: var(--uva); border-color: var(--uva); }
+
+.boton--borde { background: transparent; color: var(--vino); }
+.boton--borde:hover { background: var(--vino); border-color: var(--vino); color: var(--crema); }
+
+.boton--claro { background: var(--crema); border-color: var(--crema); color: var(--uva); }
+.boton--claro:hover { background: var(--oro); border-color: var(--oro); }
+
+.boton--pequeno { padding: 9px 14px; font-size: 0.68rem; letter-spacing: 0.12em; }
+.boton--ancho { display: block; width: 100%; }
+
+.botones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Visible al navegar con teclado */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--vino);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 4. Cabecera fija ---------- */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(245, 239, 230, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--piedra);
+}
+.cabecera__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.logo img { height: 30px; width: auto; }   /* 30 px en móvil, 38 px en PC */
+.menu { display: none; }                    /* en el móvil el menú se oculta */
+
+
+/* ---------- 5. Portada ---------- */
+.portada {
+  display: grid;
+  gap: 40px;
+  padding-top: 44px;
+  padding-bottom: var(--espacio-seccion);
+}
+.portada__lema { font-size: clamp(2.9rem, 12.5vw, 5.4rem); }
+.portada__lema em { display: block; }
+.portada__intro {
+  font-size: 1.08rem;
+  color: var(--tinta);
+  max-width: 30em;
+  margin-bottom: 2em;
+}
+.portada__imagen { margin: 0; }
+.portada__imagen img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+
+/* ---------- 6. Secciones genéricas ---------- */
+.seccion { padding-top: var(--espacio-seccion); padding-bottom: var(--espacio-seccion); }
+.seccion__cabecera { margin-bottom: 40px; max-width: 40em; }
+.seccion__intro { color: var(--tinta); font-size: 1.05rem; }
+
+.seccion--arena { background: var(--arena); }
+.seccion--uva { background: var(--uva); color: var(--crema); }
+
+
+/* ---------- 7. Colección: tarjetas de producto ---------- */
+.productos { display: grid; gap: 48px; }
+
+.producto { background: var(--crema); }
+.producto__imagen { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.producto__cuerpo { padding: 28px 22px 30px; }
+.producto__titulo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.producto__titulo h3 { font-size: 2.4rem; margin: 0; }
+.producto__precio {
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: 1.8rem;
+  color: var(--vino);
+  margin: 0;
+}
+.producto__tipo {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tinta);
+  margin-bottom: 1.2em;
+}
+
+/* Ficha técnica: lista de «dato: valor» separada por líneas finas */
+.ficha { margin: 22px 0 28px; border-top: 1px solid var(--piedra); }
+.ficha > div {
+  display: grid;
+  grid-template-columns: 7.2em 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--piedra);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.ficha dt { color: var(--tinta); font-weight: 400; }
+.ficha dd { margin: 0; }
+
+/* Muestras de color redondas */
+.colores { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.colores li { display: flex; align-items: center; gap: 6px; }
+.muestra {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(42, 23, 32, 0.2);
+}
+.muestra--vino { background: var(--bolso-vino); }
+.muestra--arena { background: var(--bolso-arena); }
+.muestra--piedra { background: var(--bolso-piedra); }
+
+.cuidados { margin: 40px 0 0; font-size: 0.88rem; color: var(--tinta); max-width: 44em; }
+
+
+/* ---------- 8. Banda de ocasión (foto grande con frase) ---------- */
+.banda { position: relative; background: var(--uva); }
+.banda img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; opacity: 0.88; }
+.banda__texto {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 80px var(--margen-lateral) 36px;
+  background: linear-gradient(to top, rgba(42, 23, 32, 0.85), transparent);
+  color: var(--crema);
+}
+.banda__texto .etiqueta { margin-bottom: 0.4em; }
+.banda__frase {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: clamp(2rem, 8vw, 3.4rem);
+  line-height: 1.1;
+  margin: 0;
+}
+
+
+/* ---------- 9. El material ---------- */
+.material { display: grid; gap: 32px; }
+.material + .material { margin-top: 64px; }
+.material__imagen { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.material__destacado {
+  font-family: var(--fuente-titulos);
+  font-size: 1.55rem;
+  line-height: 1.3;
+}
+.material__texto p { color: var(--uva); }
+
+/* Recorrido Italia → Allariz → Padrón */
+.recorrido { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--piedra); }
+.recorrido li { position: relative; padding: 0 0 20px 22px; color: var(--tinta); }
+.recorrido li::before {      /* puntito sobre la línea */
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 0.6em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--vino);
+}
+.recorrido span {
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--vino);
+}
+
+
+/* ---------- 10. Preventa y formulario ---------- */
+.preventa { display: grid; gap: 44px; }
+.preventa__texto p { color: var(--arena); }
+.preventa__subtitulo { font-size: 1.5rem; margin-top: 1.4em; color: var(--crema); }
+
+/* Calendario: tres hitos en fila */
+.fechas {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  border-top: 1px solid rgba(200, 164, 106, 0.4);
+  padding-top: 20px;
+}
+.fechas li { font-size: 0.92rem; color: var(--arena); }
+.fechas span {
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--oro);
+}
+
+.ventajas { margin: 0; padding: 0; list-style: none; }
+.ventajas li { padding-left: 22px; position: relative; color: var(--arena); margin-bottom: 0.4em; }
+.ventajas li::before { content: "—"; position: absolute; left: 0; color: var(--oro); }
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 22px;
+  border: 1px solid rgba(200, 164, 106, 0.45);
+  align-self: start;
+}
+.formulario label { font-size: 0.85rem; color: var(--arena); margin-top: 8px; }
+.formulario input[type="email"],
+.formulario select {
+  width: 100%;
+  padding: 13px 14px;
+  font: inherit;
+  font-size: 1rem;             /* 16 px evita que el iPhone haga zoom */
+  font-weight: 400;
+  color: var(--uva);
+  background: var(--crema);
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+.formulario__aviso { margin: 10px 0 0; font-size: 0.78rem; color: var(--piedra); text-align: center; }
+.formulario__estado { margin: 6px 0 0; font-size: 0.92rem; color: var(--oro); min-height: 1.5em; }
+
+
+/* ---------- 11. Contacto ---------- */
+.contacto { text-align: center; }
+.contacto .seccion__intro { margin: 0 auto 32px; }
+.redes {
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.redes a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border: 1px solid var(--piedra);
+  text-decoration: none;
+  color: var(--uva);
+  font-family: var(--fuente-titulos);
+  font-size: 1.45rem;
+  transition: background 0.2s, color 0.2s;
+}
+.redes a span { font-family: var(--fuente-texto); font-size: 0.85rem; color: var(--tinta); }
+.redes a:hover { background: var(--vino); border-color: var(--vino); color: var(--crema); }
+.redes a:hover span { color: var(--arena); }
+
+
+/* ---------- 12. Pie ---------- */
+.pie {
+  padding: 52px 0;
+  background: var(--uva);
+  color: var(--piedra);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.pie__logo { height: 34px; width: auto; margin-bottom: 24px; }
+.pie p { max-width: 50em; }
+.pie p:last-child { margin: 0; }
+
+
+/* ==============================================================
+   PANTALLAS GRANDES (tablet horizontal y ordenador)
+   ============================================================== */
+@media (min-width: 800px) {
+  :root { --margen-lateral: 40px; --espacio-seccion: 120px; }
+
+  .logo img { height: 38px; }
+  .cabecera__fila { height: 72px; }
+  html { scroll-padding-top: 84px; }
+
+  .menu { display: flex; gap: 36px; }
+  .menu a {
+    font-size: 0.76rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--tinta);
+  }
+  .menu a:hover { color: var(--vino); }
+
+  .portada {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 64px;
+    padding-top: 72px;
+  }
+
+  .productos { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .producto__cuerpo { padding: 36px 36px 40px; }
+
+  /* Banda: foto a la izquierda y frase a la derecha */
+  .banda { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .banda img { opacity: 1; }
+  .banda__texto { position: static; background: none; padding: 64px; }
+
+  .material { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .material--invertido .material__imagen { order: 2; }
+  .material + .material { margin-top: 96px; }
+
+  .preventa { grid-template-columns: 1.1fr 1fr; gap: 72px; }
+  .fechas { grid-template-columns: repeat(3, 1fr); }
+  .formulario { padding: 40px; }
+
+  .redes { grid-template-columns: repeat(3, 1fr); max-width: 900px; margin-left: auto; margin-right: auto; }
+}
