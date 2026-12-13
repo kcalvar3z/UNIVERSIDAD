@@ -19,10 +19,9 @@
   --uva: #2A1720;      /* texto principal, bandas oscuras y pie */
   --blanco-roto: #FBF8F3;
 
-  /* Colores de los bolsos (muestras de las fichas) */
-  --bolso-vino: #7E2A44;
-  --bolso-arena: #D8C6AE;
-  --bolso-piedra: #B8B0A5;
+  /* Colores de los bolsos (muestras de las fichas): uno por modelo */
+  --bolso-vino: #7E2A44;   /* Arnoia */
+  --bolso-negro: #1C1A1B;  /* Ulla */
 
   --fuente-titulos: "Cormorant Garamond", Georgia, serif;
   --fuente-texto: "Rubik", system-ui, -apple-system, sans-serif;
@@ -235,22 +234,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border: 1px solid rgba(42, 23, 32, 0.2);
 }
 .muestra--vino { background: var(--bolso-vino); }
-.muestra--arena { background: var(--bolso-arena); }
-.muestra--piedra { background: var(--bolso-piedra); }
+.muestra--negro { background: var(--bolso-negro); }
 
 .cuidados { margin: 40px 0 0; font-size: 0.88rem; color: var(--tinta); max-width: 44em; }
 
 
 /* ---------- 8. Banda de ocasión (foto grande con frase) ---------- */
-.banda { position: relative; background: var(--uva); }
-.banda img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; opacity: 0.88; }
+.banda { background: var(--uva); }
+.banda img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+/* En el móvil la frase va debajo de la foto, sobre la banda uva:
+   así no tapa el Ulla, que en esta foto está en la parte de abajo */
 .banda__texto {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 80px var(--margen-lateral) 36px;
-  background: linear-gradient(to top, rgba(42, 23, 32, 0.85), transparent);
+  padding: 28px var(--margen-lateral) 44px;
   color: var(--crema);
 }
 .banda__texto .etiqueta { margin-bottom: 0.4em; }
@@ -513,8 +508,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
   /* Banda: foto a la izquierda y frase a la derecha */
   .banda { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
-  .banda img { opacity: 1; }
-  .banda__texto { position: static; background: none; padding: 64px; }
+  .banda__texto { padding: 64px; }
 
   .material { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
   .material--invertido .material__imagen { order: 2; }

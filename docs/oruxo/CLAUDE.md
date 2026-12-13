@@ -28,13 +28,26 @@ parecer una marca real, pero el pie deja claro que es académica.
 
 ### Colección 1 (precios con IVA)
 
-| Modelo | Tipo | Precio | Medidas (an × al × fo) | Colores |
-|--------|------|--------|------------------------|---------|
-| Arnoia | Mediano, tipo tote | 380 € | 38 × 30 × 14 cm | Vino, Arena, Piedra |
-| Ulla | Bolso de ocasión de solapa | 495 € | 26 × 18 × 9 cm | Vino, Arena |
+Rediseñada por el equipo en diciembre de 2026. Sustituye por completo a
+la anterior (tote de doble asa y bolso estructurado con bandolera): no
+recuperar nada de aquella.
 
-Fichas completas (asa, cierre, interior, herrajes, cuidados) en
-`index.html` y en `REQUISITOS.md` §7.
+| Modelo | Tipo | Precio | Se lleva | Color |
+|--------|------|--------|----------|-------|
+| Arnoia | Mediano, de nudo, tipo saco | 380 € | Hombro o muñeca | Vino |
+| Ulla | De ocasión, sobre plegado | 495 € | Mano o bajo el brazo | Negro |
+
+- Arnoia (producto tractor): el asa se anuda sobre el propio cuerpo,
+  blando y redondeado; del nudo caen flecos largos del mismo material.
+- Ulla: sobre o clutch blando y acolchado.
+- Común: cierre de cremallera; tirador de metal plateado con el
+  monograma OX, sin níquel.
+- **Sin medidas**: no hay medidas nuevas y no se inventan.
+- **Interior pendiente**: el equipo valora un forro de biomaterial y
+  quiere ver antes qué usa la competencia (p. ej., Qosmic). Mientras,
+  la web mantiene el texto anterior (forro de algodón).
+
+Fichas completas en `index.html` y en `REQUISITOS.md` §7.
 
 ### Preventa (solo lista de espera en la web; sin pagos)
 
@@ -97,8 +110,9 @@ para alguien sin formación técnica.
 | `--tinta` | `#4D3B40` | Texto secundario |
 | `--uva` | `#2A1720` | Texto principal, bandas oscuras y pie |
 
-Muestras de color de los bolsos: Vino `#7E2A44`, Arena `#D8C6AE`,
-Piedra `#B8B0A5`.
+Muestras de color de los bolsos (una por modelo): Vino `#7E2A44`
+(Arnoia) y Negro `#1C1A1B` (Ulla). Arena y piedra son solo colores de
+fondo y de líneas de la web, no colores de bolso.
 
 - Títulos y precios: **Cormorant Garamond** (500; precios 600 en vino).
 - Texto, botones y menú: **Rubik** (300/400, 17 px, interlineado 1,6).
@@ -106,31 +120,65 @@ Piedra `#B8B0A5`.
 
 ## Imágenes
 
-Todas generadas con IA (se indica en el pie). Optimizadas desde
-`material-marca/` a JPG de calidad 80, menos de 300 KB.
+Todas generadas con IA (se indica en el pie). Las de la colección
+nueva salen de la carpeta de fotos del equipo en Google Drive
+(diciembre de 2026); los originales usados están en
+`material-marca/nuevas/` (fuera de git). En `img/`: JPG de calidad 80,
+sin metadatos, 1600 px de ancho como máximo y menos de 300 KB.
 
-| Archivo en `img/` | Original | Uso |
-|-------------------|----------|-----|
-| `portada.jpg` (4:5) | `arnoia-uso-pueblo.jpg` | Portada |
-| `arnoia.jpg` (4:5) | `arnoia-producto-vino.jpg` | Ficha Arnoia |
-| `ulla.jpg` (4:5) | `ulla-producto-vino.jpg` | Ficha Ulla |
-| `ocasion.jpg` (4:5) | `ulla-uso-vinedo.jpg` | Banda «ocasiones» |
-| `material.jpg` (4:3) | `material-detalle.jpg` | Sección material |
-| `proceso.jpg` (4:3) | `del-orujo-al-bolso.jpg` | «Cómo se hace» |
-| `orujo-fondo.jpg` (1:1) | `orujo-fondo.png` | Fondo portada (PC) y contacto |
-| `compartir.jpg` (1200 × 630) | logo + portada | Vista previa al compartir |
+| Archivo en `img/` | Original en `nuevas/` | Uso |
+|-------------------|-----------------------|-----|
+| `arnoia-vino-paseo.jpg` | `arnoia-paseo.jpg` | Portada |
+| `arnoia-vino-frente.jpg` | `arnoia-frente.jpg` | Ficha Arnoia |
+| `arnoia-vino-tres-cuartos.jpg` | `arnoia-tres-cuartos.jpg` | Galería Arnoia |
+| `arnoia-vino-nudo.jpg` | `arnoia-nudo.jpg` | Galería Arnoia |
+| `arnoia-vino-tirador.jpg` | `arnoia-tirador.jpg` | Galería Arnoia |
+| `arnoia-vino-hombro.jpg` | `arnoia-hombro.jpg` | Galería Arnoia |
+| `arnoia-vino-brazo.jpg` | `arnoia-brazo-captura-ig.jpg` | Galería Arnoia |
+| `arnoia-vino-taller.jpg` | `arnoia-taller.jpg` | Galería Arnoia |
+| `ulla-negro-frente.jpg` | `ulla-frente.jpg` | Ficha Ulla |
+| `ulla-negro-perfil.jpg` | `ulla-perfil.jpg` | Galería Ulla |
+| `ulla-negro-solapa.jpg` | `ulla-solapa.jpg` | Galería Ulla |
+| `ulla-negro-bajo-brazo.jpg` | `ulla-bajo-brazo.jpg` | Galería Ulla |
+| `ulla-negro-mano.jpg` | `ulla-mano-captura-ig.jpg` | Galería Ulla |
+| `ulla-negro-taller.jpg` | `ulla-taller.jpg` | Galería Ulla |
+| `ulla-negro-celebracion.jpg` | `ulla-celebracion.jpg` | Banda de ocasión |
+| `material-orujo.jpg` | `orujo-manos.jpg` | Sección material |
+| `material-rollo.jpg` | `rollo-biomaterial.jpg` | «Cómo se hace» |
+| `orujo-fondo.jpg` | `../orujo-fondo.png` | Fondo portada (PC) y contacto |
+| `compartir-coleccion.jpg` | logo + portada | Vista previa al compartir |
 | `logo-vino.png`, `logo-crema.png` | logos del autor | Cabecera y pie |
+
+Tamaños: 1200 × 1500 las de las fichas (salvo `ulla-negro-mano.jpg`,
+931 × 1164, que no se amplía), 1080 × 1350 la portada, 1024 × 1280 la
+banda, 1440 × 1080 las del material, 1254 × 1254 el fondo de orujo y
+1200 × 630 la vista previa.
 
 `orujo-fondo.jpg` (1254 × 1254) va bajo una capa uva: al 82 % en la
 portada y al 85 % en Contacto, para que todo el texto cumpla el
 contraste AA (medido sobre las zonas más claras del orujo).
 
-`coleccion.png` **no se usa**: sus Arnoia no coinciden con el modelo de
-la ficha. Si se regenera con el modelo correcto, puede ir como banda de
-colección.
+En el móvil, la frase de la banda de ocasión va **debajo** de la foto
+(no encima): en esta foto el Ulla está abajo y el texto lo tapaba.
 
-Para sustituir una imagen: mismo nombre y misma proporción, o cambiar
-la ruta en `index.html`.
+Reglas para elegir fotos:
+
+- **Capturas de Instagram**: solo como inspiración de estilo, recortadas
+  sin interfaz ni nombres de usuario, y nunca como opiniones de
+  clientas ni como pruebas reales. Las dos de la galería son recortes
+  así.
+- No usar fotos con la marca mal escrita («OruXO», «oruXo»): la tienda,
+  la oficina y el bodegón con el cartel de «mercados exteriores».
+- No usar etiquetas con porcentajes de composición, certificaciones o
+  símbolos de reciclaje (chocan con las reglas del material).
+- En la carpeta hay **dos diseños del tirador OX**: letras O y X
+  colgantes (el que se usa) y placa rectangular con OX calado. El equipo
+  debe elegir uno. Además, en las fotos de la web la X del Arnoia tiene
+  remates (serifa) y la del Ulla es de palo recto: si el tirador es el
+  mismo en los dos, conviene regenerar una de las dos series de detalle.
+
+Al cambiar una imagen, usar un nombre nuevo (así ningún móvil enseña la
+versión antigua guardada en caché) y cambiar la ruta en `index.html`.
 
 ### Galería de las fichas
 
@@ -139,32 +187,32 @@ con archivo, color, pie del visor y texto alternativo). Las que no
 existen en `img/` se ocultan solas, así que se pueden ir añadiendo poco
 a poco sin tocar el código.
 
-- Formato: JPG 4:5 (1080 × 1350 o 1120 × 1400; máximo 1600 px de
-  alto), menos de 300 KB.
+- Formato: JPG 4:5 (1200 × 1500; nunca ampliar una foto pequeña),
+  menos de 300 KB.
 - Miniatura opcional en `img/mini/` (240 × 300, mismo nombre); si no
   está, se usa la foto grande.
-- `img/ulla-vino-cierre.jpg` es un recorte 4:5 de `material-detalle.jpg`
-  para la galería; `material.jpg` (4:3) sigue en la sección del
-  material.
-- Si un color aún no tiene fotos, su botón muestra «Pronto, fotos en …».
+- Cada bolso tiene un solo color, así que todas sus fotos llevan ese
+  color (`Vino` en el Arnoia, `Negro` en el Ulla).
+- Si un color no tuviera fotos, su botón mostraría «Pronto, fotos en …».
 
-Fotos de la galería del Arnoia ya añadidas (originales PNG en
-`material-marca/` con el mismo nombre; en `img/` a 1120 × 1400):
-`arnoia-vino-uso`, `arnoia-arena-uso`, `arnoia-vino-lateral`,
-`arnoia-vino-interior`, `arnoia-vino-detalle` y `arnoia-arena-frente`
-(JPG; en `img/` se le limpió una línea vino en el borde izquierdo).
+Galería del Arnoia (7, en este orden): `arnoia-vino-frente` (también la
+foto grande de la ficha), `-tres-cuartos`, `-nudo`, `-tirador`,
+`-hombro`, `-brazo` y `-taller`.
 
-Fotos de la galería del Ulla ya añadidas: `ulla-vino-lateral` (PNG,
-1120 × 1400) y `ulla-arena-frente` (PNG cuadrado recortado a 4:5,
-1003 × 1254, sin ampliar). El detalle del cierre es `ulla-vino-cierre`
-(el recorte 4:5 de `material.jpg`).
+Galería del Ulla (6, en este orden): `ulla-negro-frente` (también la
+foto grande de la ficha), `-perfil`, `-solapa`, `-bajo-brazo`, `-mano` y
+`-taller`.
 
-Las fotos que ya salen en otras partes de la web (`portada.jpg`, la del
-pueblo, y `ocasion.jpg`, la de la boda) **no van en las galerías**.
+Cada bolso tiene su propio detalle del tirador (`arnoia-vino-tirador` y
+`ulla-negro-solapa`); la foto común del tirador sobre una cinta vino
+ya no se usa. Las cuatro primeras del Ulla y las cinco primeras del
+Arnoia las generó el autor aparte (no están en la carpeta de Drive). En
+`arnoia-vino-tres-cuartos` los dientes de la cremallera salían dorados:
+se pasan a plateado al optimizarla (el original de `nuevas/` queda sin
+tocar).
 
-Fotos previstas que **aún faltan** (el autor las irá pasando):
-`arnoia-piedra-frente` (enviada por el chat, falta el archivo),
-`ulla-vino-abierto`, `ulla-arena-uso`.
+Las fotos que ya salen en otras partes de la web (la portada y la banda
+de ocasión) **no van en las galerías**.
 
 ## Formulario y pie (decisiones del autor)
 
@@ -172,7 +220,8 @@ Fotos previstas que **aún faltan** (el autor las irá pasando):
   ni guarda datos (ni Formspree ni mailto) y no lleva casilla de
   consentimiento. Al pulsar el botón muestra «OruXo es un proyecto
   académico: esta lista no recoge datos.» No conectarlo sin que el autor
-  lo pida.
+  lo pida. Solo pide correo y modelo: no hay campo de color, porque cada
+  modelo tiene un único color.
 - El pie es el texto de `REQUISITOS.md` §12, con los cuatro nombres del
   equipo (visto bueno de todos confirmado por el autor).
 - Contacto: `@oruxo` y `hola@oruxo.es` se muestran **solo como texto, sin
