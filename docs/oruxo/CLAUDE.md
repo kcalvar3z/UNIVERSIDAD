@@ -224,9 +224,11 @@ de ocasión) **no van en las galerías**.
   modelo tiene un único color.
 - El pie es el texto de `REQUISITOS.md` §12, con los cuatro nombres del
   equipo (visto bueno de todos confirmado por el autor).
-- Contacto: `@oruxo` y `hola@oruxo.es` se muestran **solo como texto, sin
-  enlaces**, porque esas cuentas y ese dominio pueden ser de otra persona.
-  El autor no va a crear cuentas: no volver a sugerirlo.
+- Contacto: el Instagram del proyecto es `@oruxostudio` (no `@oruxo`) y
+  lleva enlace a <https://www.instagram.com/oruxostudio/>, que se abre
+  en una pestaña nueva. No hay TikTok: no ponerlo. `hola@oruxo.es` se
+  muestra **solo como texto, sin enlace**, porque el dominio puede ser
+  de otra persona. No sugerir crear más cuentas.
 - «Envío y devolución gratuitos» es para todas las clientas, no una
   ventaja de la lista de espera: no ponerlo en esa lista.
 - «Reservar» lleva a `#formulario` y deja el modelo elegido en el
